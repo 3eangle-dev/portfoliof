@@ -1,0 +1,22 @@
+{% comment %} Homepage Template {% endcomment %}
+{% layout 'theme' %}
+
+<div class="page-width">
+  <main id="MainContent" class="main-content" role="main">
+    <div class="page-container">
+      {% section 'hero' %}
+      {% section 'portfolio-grid' %}
+      {% section 'services' %}
+      {% section 'wholesale-partnership' %}
+      {% section 'testimonials' %}
+      {% section 'about' %}
+    </div>
+  </main>
+</div>
+
+{% schema %}
+{
+  "name": "t:templates.index.name",
+  "class": "page page--home"
+}
+{% endschema %}

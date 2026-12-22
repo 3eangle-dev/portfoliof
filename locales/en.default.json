@@ -42,6 +42,9 @@
     }
   },
   "templates": {
+    "index": {
+      "name": "Homepage"
+    },
     "page": {
       "name": "Default Page"
     },
