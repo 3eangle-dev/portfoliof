@@ -1,0 +1,239 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { getCollection } from 'astro:content';
+
+const pages = await getCollection('pages');
+const aboutPage = pages.find(p => p.slug === 'about');
+---
+
+<MainLayout title="About — Atelier" description="Meet the artisan behind the workshop. A story of craft, sustainability, and purpose-driven creation.">
+  <section class="page-hero section-sm" aria-labelledby="page-title">
+    <div class="container">
+      <h1 id="page-title">Our Story</h1>
+      <p class="page-hero-subtitle">Two decades of craft. One workshop. A commitment to making things that last.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="story-title">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-content prose">
+          <h2 id="story-title">From Thread to Table</h2>
+          {aboutPage && (
+            <div set:html={aboutPage.data.content} />
+          )}
+          {(!aboutPage) && (
+            <>
+              <p>Founded in 2015, Atelier began as a small sewing studio in a Parisian courtyard. What started as custom alterations for neighbors grew into a full-service artisanal workshop serving boutiques, costume departments, and private clients across France and beyond.</p>
+              <p>In 2019, we expanded into artisanal catering — not as a pivot, but as a natural extension of the same philosophy: create with intention, source with care, serve with heart. Today, our kitchen feeds workers, children, event guests, and community kitchens with the same dedication our sewing brings to every stitch.</p>
+              <h3>Why We Do It</h3>
+              <p>We believe the objects and meals that surround us should carry meaning. A bag made from upcycled canvas tells a story. A costume crafted with historical accuracy honors a production. A meal cooked from seasonal ingredients nourishes more than the body.</p>
+              <p>This is slow making in a fast world. It's not always the easy path, but it's the only one we know.</p>
+            </>
+          )}
+        </div>
+        <div class="about-image">
+          <div class="image-placeholder" aria-hidden="true">
+            <svg viewBox="0 0 400 500" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="50" y="50" width="300" height="400" rx="4"/>
+              <path d="M100 150 L300 150" stroke-dasharray="10,5"/>
+              <path d="M100 220 L280 220" stroke-dasharray="10,5"/>
+              <circle cx="200" cy="320" r="60" stroke-dasharray="20,10"/>
+              <path d="M150 400 L250 400"/>
+            </svg>
+            <p class="placeholder-text">Workshop Photo</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section values-section" aria-labelledby="values-title">
+    <div class="container">
+      <header class="section-header centered">
+        <h2 id="values-title">What Guides Us</h2>
+      </header>
+      <div class="values-grid grid-3">
+        <article class="value-card card">
+          <div class="value-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Artisanal Integrity</h3>
+          <p>Every piece leaves our workshop having been touched by human hands at every stage. No assembly lines, no shortcuts, no compromise on technique.</p>
+        </article>
+        <article class="value-card card">
+          <div class="value-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </div>
+          <h3>Circular Thinking</h3>
+          <p>Upcycling isn't a trend for us — it's a principle. We source deadstock fabrics, repurpose quality materials, and design for longevity. Waste is a design failure.</p>
+        </article>
+        <article class="value-card card">
+          <div class="value-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>Human Scale</h3>
+          <p>We work with boutiques, not factories. With costume designers, not conglomerates. With families, not demographics. Relationships over transactions.</p>
+        </article>
+        <article class="value-card card">
+          <div class="value-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3>Reliable Craft</h3>
+          <p>Deadlines met. Specs honored. Communication clear. Professional reliability with artisanal soul — that's the combination our B2B clients return for.</p>
+        </article>
+        <article class="value-card card">
+          <div class="value-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3>Seasonal Wisdom</h3>
+          <p>Our catering follows nature's calendar. Our sewing respects material cycles. Working with seasons — not against them — yields better results.</p>
+        </article>
+        <article class="value-card card">
+          <div class="value-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <h3>Social Purpose</h3>
+          <p>Regular meals for shelters. Apprenticeship programs. Fair wages. We measure success not just in orders, but in lives touched along the way.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section timeline-section" aria-labelledby="timeline-title">
+    <div class="container">
+      <header class="section-header centered">
+        <h2 id="timeline-title">Milestones</h2>
+      </header>
+      <div class="timeline">
+        <article class="timeline-item">
+          <div class="timeline-marker" aria-hidden="true"></div>
+          <div class="timeline-content">
+            <time class="timeline-year">2015</time>
+            <h3>Workshop Founded</h3>
+            <p>Opened first studio in Paris. Custom alterations and bespoke accessories for local clients.</p>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-marker" aria-hidden="true"></div>
+          <div class="timeline-content">
+            <time class="timeline-year">2017</time>
+            <h3>First Cinema Contract</h3>
+            <p>Costume department partnership for period drama. 40+ historical garments delivered.</p>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-marker" aria-hidden="true"></div>
+          <div class="timeline-content">
+            <time class="timeline-year">2019</time>
+            <h3>Catering Division Launched</h3>
+            <p>Artisanal catering begins with worker lunch contracts and community kitchen partnerships.</p>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-marker" aria-hidden="true"></div>
+          <div class="timeline-content">
+            <time class="timeline-year">2021</time>
+            <h3>Wholesale Program Formalized</h3>
+            <p>Structured B2B offering for boutiques and concept stores. Min order 20 units.</p>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-marker" aria-hidden="true"></div>
+          <div class="timeline-content">
+            <time class="timeline-year">2023</time>
+            <h3>New Workshop Space</h3>
+            <p>Expanded to dedicated facility with separate sewing studio and commercial kitchen.</p>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-marker" aria-hidden="true"></div>
+          <div class="timeline-content">
+            <time class="timeline-year">2024</time>
+            <h3>Apprenticeship Program</h3>
+            <p>Launched formal training for next-generation artisans. Two apprentices enrolled.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-section" aria-labelledby="cta-title">
+    <div class="container">
+      <div class="cta-content">
+        <h2 id="cta-title">Want to Work Together?</h2>
+        <p>Whether you're a boutique seeking a production partner, a costume designer needing historical accuracy, or an event planner looking for meaningful catering — we'd love to hear your project.</p>
+        <div class="cta-actions">
+          <a href="/contact#wholesale" class="btn btn-primary btn-lg">Wholesale Inquiry</a>
+          <a href="/contact" class="btn btn-outline btn-lg">General Contact</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .page-hero {
+      background: var(--color-cream-dark);
+      text-align: center;
+    }
+    @media (prefers-color-scheme: dark) { .page-hero { background: var(--color-bg-alt); } }
+    .page-hero-subtitle { font-size: var(--fs-lg); color: var(--color-text-light); max-width: 640px; margin: 0 auto; }
+
+    .about-grid {
+      display: grid;
+      gap: var(--space-10);
+      margin-top: var(--space-4);
+    }
+    @media (min-width: 1024px) {
+      .about-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+    }
+
+    .about-image { position: sticky; top: calc(var(--space-6) + 80px); }
+    .image-placeholder {
+      aspect-ratio: 4/5;
+      background: var(--color-bg-alt);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-muted);
+      overflow: hidden;
+    }
+    .image-placeholder svg { width: 80%; height: 80%; opacity: 0.3; }
+    .placeholder-text { margin-top: var(--space-4); font-size: var(--fs-sm); color: var(--color-text-light); }
+
+    .values-section { background: var(--color-bg-alt); }
+    .value-card { padding: var(--space-6); text-align: center; }
+    .value-icon { width: 56px; height: 56px; margin: 0 auto var(--space-4); color: var(--color-primary); display: flex; align-items: center; justify-content: center; background: var(--color-cream-dark); border-radius: var(--radius-full); }
+    @media (prefers-color-scheme: dark) { .value-icon { background: var(--color-charcoal-light); } }
+    .value-icon svg { width: 28px; height: 28px; }
+    .value-card h3 { margin-bottom: var(--space-3); }
+    .value-card p { font-size: var(--fs-sm); color: var(--color-text-light); margin: 0; line-height: var(--lh-relaxed); }
+
+    .timeline { display: flex; flex-direction: column; gap: var(--space-8); margin-top: var(--space-4); }
+    @media (min-width: 768px) {
+      .timeline { padding-left: var(--space-10); border-left: 2px solid var(--color-border); }
+    }
+    .timeline-item { display: flex; gap: var(--space-4); position: relative; }
+    .timeline-marker { width: 16px; height: 16px; border-radius: 50%; background: var(--color-primary); border: 3px solid var(--color-bg); flex-shrink: 0; margin-top: var(--space-1); box-shadow: 0 0 0 2px var(--color-border); }
+    @media (prefers-color-scheme: dark) { .timeline-marker { background: var(--color-primary-light); border-color: var(--color-bg); } }
+    .timeline-content { flex: 1; }
+    .timeline-year { font-family: var(--font-serif); font-size: var(--fs-xl); font-weight: 600; color: var(--color-primary); }
+    .timeline-content h3 { margin: var(--space-2) 0; }
+    .timeline-content p { color: var(--color-text-light); margin: 0; font-size: var(--fs-sm); }
+
+    .cta-section { background: var(--color-charcoal); color: var(--color-cream); text-align: center; }
+    .cta-content { max-width: 640px; margin: 0 auto; }
+    .cta-content h2 { margin-bottom: var(--space-4); }
+    .cta-content p { color: var(--color-warm-gray-light); margin-bottom: var(--space-8); font-size: var(--fs-lg); }
+    .cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4); }
+
+    @media (max-width: 768px) {
+      .values-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 1024px) {
+      .values-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</MainLayout>

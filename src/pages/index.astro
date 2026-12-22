@@ -1,0 +1,308 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { getCollection } from 'astro:content';
+
+const projects = await getCollection('projects');
+const featuredProjects = projects
+  .filter(p => p.data.featured)
+  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
+  .slice(0, 6);
+
+const services = await getCollection('services');
+const sewingServices = services.filter(s => s.data.category === 'sewing').sort((a, b) => a.data.order - b.data.order);
+const cateringServices = services.filter(s => s.data.category === 'catering').sort((a, b) => a.data.order - b.data.order);
+---
+
+<MainLayout title="Atelier — Artisan Seamstress &amp; Caterer">
+  <section class="hero section" aria-labelledby="hero-title">
+    <div class="container">
+      <div class="hero-content">
+        <span class="hero-badge">Est. 2015 · Handcrafted in France</span>
+        <h1 id="hero-title">Artisan creations<br />with soul &amp; purpose</h1>
+        <p class="hero-subtitle">Bespoke sewing, upcycled accessories, cinema costumes, and artisanal catering. Serving boutiques, costume departments, and discerning clients since 2015.</p>
+        <div class="hero-actions">
+          <a href="/portfolio" class="btn btn-primary btn-lg">View Portfolio</a>
+          <a href="/contact" class="btn btn-outline btn-lg">Wholesale Inquiries</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-number">150+</span>
+          <span class="stat-label">Projects Completed</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">50+</span>
+          <span class="stat-label">Wholesale Orders</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">8</span>
+          <span class="stat-label">Cinema Productions</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">100%</span>
+          <span class="stat-label">Artisanal</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sm" aria-labelledby="featured-title">
+    <div class="container">
+      <header class="section-header">
+        <h2 id="featured-title">Featured Projects</h2>
+        <p class="section-subtitle">A selection of recent work across sewing, cinema, and catering</p>
+        <a href="/portfolio" class="btn btn-secondary">View All Projects</a>
+      </header>
+
+      {featuredProjects.length > 0 ? (
+        <div class="grid grid-3 projects-grid">
+          {featuredProjects.map(project => (
+            <article class="project-card card">
+              {project.data.mainImage && (
+                <a href={`/portfolio/${project.slug}`} class="project-image-link">
+                  <img src={project.data.mainImage} alt="" loading="lazy" class="project-image" />
+                  <div class="project-overlay">
+                    <span class="btn btn-primary">View Project</span>
+                  </div>
+                </a>
+              )}
+              <div class="project-content">
+                <div class="project-meta">
+                  <span class="tag tag-primary">{project.data.category}</span>
+                  {project.data.upcycled && <span class="tag tag-secondary">♻ Upcycled</span>}
+                  {project.data.wholesale && <span class="tag">Wholesale</span>}
+                </div>
+                <h3 class="project-title"><a href={`/portfolio/${project.slug}`}>{project.data.title}</a></h3>
+                <p class="project-excerpt">{project.data.shortDescription}</p>
+                <a href={`/portfolio/${project.slug}`} class="project-link">Discover →</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div class="empty-state">
+          <p>No featured projects yet. Add some via the CMS!</p>
+          <a href="/admin" class="btn btn-primary">Go to CMS</a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section services-preview" aria-labelledby="services-title">
+    <div class="container">
+      <header class="section-header">
+        <h2 id="services-title">Our Services</h2>
+        <p class="section-subtitle">Two crafts, one dedication to excellence</p>
+      </header>
+
+      <div class="grid grid-2">
+        <article class="service-card card">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M24 6 L12 18 L12 30 L24 42 L36 30 L36 18 Z" stroke-linejoin="round"/>
+              <path d="M24 14 L24 34 M16 24 L32 24" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Artisan Sewing &amp; Upcycling</h3>
+          <p>Bespoke bags, gloves, clothing, accessories, and home décor. 100% handcrafted with traditional techniques and upcycled materials.</p>
+          <ul class="service-features">
+            {sewingServices.slice(0, 4).map(s => <li>{s.data.title}</li>)}
+          </ul>
+          <a href="/services#sewing" class="service-link">Explore sewing services →</a>
+        </article>
+
+        <article class="service-card card">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="24" cy="24" r="18"/>
+              <path d="M16 24 L22 30 L32 18" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>Artisanal Catering</h3>
+          <p>Thoughtfully prepared meals for workers, children, events, and charitable causes. Seasonal, local, made with care.</p>
+          <ul class="service-features">
+            {cateringServices.slice(0, 4).map(s => <li>{s.data.title}</li>)}
+          </ul>
+          <a href="/services#catering" class="service-link">Explore catering services →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wholesale-cta" aria-labelledby="wholesale-title">
+    <div class="container">
+      <div class="wholesale-content">
+        <h2 id="wholesale-title">Wholesale &amp; B2B Partnerships</h2>
+        <p>We partner with boutiques, costume departments, interior designers, and concept stores. Minimum orders from 20 units. Custom designs, exclusive collections, flexible lead times.</p>
+        <a href="/contact#wholesale" class="btn btn-primary btn-lg">Start a Wholesale Conversation</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="testimonials-title">
+    <div class="container">
+      <header class="section-header">
+        <h2 id="testimonials-title">Trusted by Professionals</h2>
+      </header>
+      <div class="testimonials-grid grid-3">
+        <blockquote class="testimonial card">
+          <p>"The quality and attention to detail in the 50 custom bags for our autumn collection exceeded every expectation. True artisans."</p>
+          <footer>— Marie D., Boutique Owner, Lyon</footer>
+        </blockquote>
+        <blockquote class="testimonial card">
+          <p>"Costumes delivered on time, historically accurate, and stunning on camera. They understood the brief perfectly."</p>
+          <footer>— Thomas R., Costume Designer, Feature Film</footer>
+        </blockquote>
+        <blockquote class="testimonial card">
+          <p>"Our team lunches have never been better. Seasonal, nourishing, and always accommodating dietary needs."</p>
+          <footer>— Sarah M., HR Director, Tech Company</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .hero {
+      position: relative;
+      padding: var(--space-20) 0 var(--space-16);
+      background: linear-gradient(180deg, var(--color-cream) 0%, var(--color-cream-dark) 100%);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .hero {
+        background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-alt) 100%);
+      }
+    }
+
+    .hero-content {
+      max-width: 720px;
+      margin-bottom: var(--space-12);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: var(--space-1) var(--space-4);
+      font-size: var(--fs-xs);
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      background: var(--color-cream);
+      border-radius: var(--radius-full);
+      margin-bottom: var(--space-4);
+      border: 1px solid var(--color-primary);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .hero-badge { background: var(--color-bg); }
+    }
+
+    .hero-subtitle {
+      font-size: var(--fs-lg);
+      color: var(--color-text-light);
+      margin-bottom: var(--space-8);
+      line-height: var(--lh-relaxed);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-6);
+      padding-top: var(--space-12);
+      border-top: 1px solid var(--color-border);
+    }
+
+    @media (min-width: 640px) {
+      .hero-stats { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .stat { text-align: center; }
+    .stat-number {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: var(--fs-4xl);
+      font-weight: 600;
+      color: var(--color-primary);
+      line-height: var(--lh-tight);
+    }
+    .stat-label {
+      font-size: var(--fs-sm);
+      color: var(--color-text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-2);
+      margin-bottom: var(--space-10);
+    }
+
+    @media (min-width: 768px) {
+      .section-header { flex-direction: row; justify-content: space-between; align-items: flex-end; text-align: left; }
+    }
+
+    .section-header h2 { margin: 0; }
+    .section-subtitle { color: var(--color-text-light); font-size: var(--fs-lg); margin: 0; }
+
+    .projects-grid { margin-top: var(--space-4); }
+
+    .project-card { display: flex; flex-direction: column; }
+    .project-image-link { position: relative; overflow: hidden; }
+    .project-image { width: 100%; height: 240px; object-fit: cover; transition: transform var(--transition-slow); }
+    .project-card:hover .project-image { transform: scale(1.05); }
+    .project-overlay {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: rgba(26, 24, 22, 0.5); opacity: 0; transition: opacity var(--transition-normal);
+    }
+    .project-card:hover .project-overlay { opacity: 1; }
+    .project-content { padding: var(--space-5); flex: 1; display: flex; flex-direction: column; }
+    .project-meta { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3); }
+    .project-title { margin: 0 0 var(--space-2); font-size: var(--fs-lg); }
+    .project-title a { color: var(--color-text); }
+    .project-title a:hover { color: var(--color-primary); }
+    .project-excerpt { color: var(--color-text-light); font-size: var(--fs-sm); margin-bottom: var(--space-3); flex: 1; }
+    .project-link { font-size: var(--fs-sm); font-weight: 500; color: var(--color-primary); align-self: flex-start; }
+
+    .empty-state { text-align: center; padding: var(--space-12); color: var(--color-text-light); }
+
+    .services-preview { background: var(--color-bg-alt); }
+    .service-card { padding: var(--space-8); text-align: center; }
+    .service-icon { width: 64px; height: 64px; margin: 0 auto var(--space-4); color: var(--color-primary); }
+    .service-card h3 { margin-bottom: var(--space-3); }
+    .service-card p { color: var(--color-text-light); margin-bottom: var(--space-4); }
+    .service-features { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-4); text-align: left; padding-left: var(--space-4); }
+    .service-features li { position: relative; font-size: var(--fs-sm); color: var(--color-text-light); }
+    .service-features li::before { content: '→'; position: absolute; left: -var(--space-4); color: var(--color-primary); }
+    .service-link { font-size: var(--fs-sm); font-weight: 500; color: var(--color-primary); }
+
+    .wholesale-cta {
+      background: var(--color-charcoal);
+      color: var(--color-cream);
+      text-align: center;
+    }
+    .wholesale-content { max-width: 640px; margin: 0 auto; }
+    .wholesale-cta h2 { margin-bottom: var(--space-4); }
+    .wholesale-cta p { color: var(--color-warm-gray-light); margin-bottom: var(--space-8); font-size: var(--fs-lg); }
+
+    .testimonials-grid { margin-top: var(--space-4); }
+    .testimonial { padding: var(--space-6); font-style: italic; }
+    .testimonial p { margin-bottom: var(--space-4); font-size: var(--fs-base); line-height: var(--lh-relaxed); }
+    .testimonial footer { font-style: normal; font-size: var(--fs-sm); color: var(--color-text-light); }
+
+    @media (max-width: 768px) {
+      .hero { padding: var(--space-12) 0 var(--space-10); }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
+      .stat-number { font-size: var(--fs-3xl); }
+    }
+  </style>
+</MainLayout>

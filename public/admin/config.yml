@@ -1,0 +1,100 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: public/assets
+public_folder: /assets
+
+collections:
+  - name: "projects"
+    label: "Projects"
+    folder: "src/content/projects"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Category", name: "category", widget: "select", options: ["sewing", "catering", "cinema", "wholesale", "custom"]}
+      - {label: "Type", name: "type", widget: "select", options: ["bags", "gloves", "clothing", "accessories", "home-decor", "costumes", "curtains", "cushions", "event-catering", "daily-catering", "charity-catering"]}
+      - {label: "Client Type", name: "clientType", widget: "select", options: ["boutique", "costume-dept", "interior-designer", "direct-client", "charity", "corporate", "film-production"]}
+      - {label: "Description", name: "description", widget: "markdown"}
+      - {label: "Short Description", name: "shortDescription", widget: "text"}
+      - {label: "Main Image", name: "mainImage", widget: "image", required: false}
+      - {label: "Gallery Images", name: "gallery", widget: "list", required: false, fields: [{label: "Image", name: "image", widget: "image"}, {label: "Caption", name: "caption", widget: "string", required: false}]}
+      - {label: "Video URL", name: "videoUrl", widget: "string", required: false, hint: "YouTube/Vimeo embed URL"}
+      - {label: "Materials", name: "materials", widget: "list", required: false, fields: [{label: "Material", name: "material", widget: "string"}]}
+      - {label: "Techniques", name: "techniques", widget: "list", required: false, fields: [{label: "Technique", name: "technique", widget: "string"}]}
+      - {label: "Upcycled", name: "upcycled", widget: "boolean", default: false}
+      - {label: "Wholesale Available", name: "wholesale", widget: "boolean", default: false}
+      - {label: "Min Order Qty", name: "minOrderQty", widget: "number", required: false}
+      - {label: "Lead Time (weeks)", name: "leadTime", widget: "number", required: false}
+      - {label: "Featured", name: "featured", widget: "boolean", default: false}
+      - {label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DD"}
+
+  - name: "services"
+    label: "Services"
+    folder: "src/content/services"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Category", name: "category", widget: "select", options: ["sewing", "catering"]}
+      - {label: "Description", name: "description", widget: "markdown"}
+      - {label: "Short Description", name: "shortDescription", widget: "text"}
+      - {label: "Icon", name: "icon", widget: "string", hint: "Icon name or emoji"}
+      - {label: "Features", name: "features", widget: "list", fields: [{label: "Feature", name: "feature", widget: "string"}]}
+      - {label: "Wholesale Info", name: "wholesaleInfo", widget: "markdown", required: false}
+      - {label: "Order", name: "order", widget: "number", default: 0}
+
+  - name: "testimonials"
+    label: "Testimonials"
+    folder: "src/content/testimonials"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Client Name", name: "clientName", widget: "string"}
+      - {label: "Client Type", name: "clientType", widget: "select", options: ["boutique", "costume-dept", "interior-designer", "direct-client", "corporate", "charity"]}
+      - {label: "Role/Company", name: "role", widget: "string", required: false}
+      - {label: "Quote", name: "quote", widget: "markdown"}
+      - {label: "Project Reference", name: "projectRef", widget: "string", required: false}
+      - {label: "Avatar", name: "avatar", widget: "image", required: false}
+      - {label: "Featured", name: "featured", widget: "boolean", default: false}
+
+  - name: "pages"
+    label: "Pages"
+    files:
+      - name: "home"
+        label: "Home Page"
+        file: "src/content/pages/home.md"
+        fields:
+          - {label: "Hero Title", name: "heroTitle", widget: "string"}
+          - {label: "Hero Subtitle", name: "heroSubtitle", widget: "text"}
+          - {label: "Hero CTA Text", name: "heroCtaText", widget: "string", default: "View Portfolio"}
+          - {label: "Hero CTA Link", name: "heroCtaLink", widget: "string", default: "/portfolio"}
+          - {label: "About Title", name: "aboutTitle", widget: "string"}
+          - {label: "About Text", name: "aboutText", widget: "markdown"}
+          - {label: "About Image", name: "aboutImage", widget: "image", required: false}
+          - {label: "Featured Projects Count", name: "featuredCount", widget: "number", default: 6}
+      - name: "about"
+        label: "About Page"
+        file: "src/content/pages/about.md"
+        fields:
+          - {label: "Title", name: "title", widget: "string"}
+          - {label: "Story", name: "story", widget: "markdown"}
+          - {label: "Values", name: "values", widget: "list", fields: [{label: "Value Title", name: "title", widget: "string"}, {label: "Value Description", name: "description", widget: "markdown"}]}
+          - {label: "Profile Image", name: "profileImage", widget: "image", required: false}
+          - {label: "Workshop Images", name: "workshopImages", widget: "list", fields: [{label: "Image", name: "image", widget: "image"}, {label: "Caption", name: "caption", widget: "string", required: false}]}
+      - name: "contact"
+        label: "Contact Page"
+        file: "src/content/pages/contact.md"
+        fields:
+          - {label: "Title", name: "title", widget: "string"}
+          - {label: "Intro Text", name: "introText", widget: "markdown"}
+          - {label: "Email", name: "email", widget: "string"}
+          - {label: "Phone", name: "phone", widget: "string", required: false}
+          - {label: "Location", name: "location", widget: "string", required: false}
+          - {label: "Wholesale Intro", name: "wholesaleIntro", widget: "markdown"}
+          - {label: "Wholesale Email", name: "wholesaleEmail", widget: "string"}
+          - {label: "Social Links", name: "socialLinks", widget: "list", fields: [{label: "Platform", name: "platform", widget: "select", options: ["instagram", "facebook", "linkedin", "pinterest", "email"]}, {label: "URL", name: "url", widget: "string"}]}
+
+site_url: https://your-domain.com
+logo_url: /assets/logo.svg
