@@ -1,1 +1,190 @@
-[]
+[
+  {
+    "name": "t:settings_schema.colors.name",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "t:settings_schema.colors.background_label",
+        "default": "#faf9f6"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "t:settings_schema.colors.text_label",
+        "default": "#1a1a1a"
+      },
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "t:settings_schema.colors.primary_label",
+        "default": "#d4a574"
+      },
+      {
+        "type": "color",
+        "id": "color_primary_hover",
+        "label": "t:settings_schema.colors.primary_hover_label",
+        "default": "#c49564"
+      },
+      {
+        "type": "color",
+        "id": "color_secondary",
+        "label": "t:settings_schema.colors.secondary_label",
+        "default": "#2d2d2d"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "t:settings_schema.colors.accent_label",
+        "default": "#8b6f47"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "t:settings_schema.colors.border_label",
+        "default": "#e8e4dc"
+      },
+      {
+        "type": "color",
+        "id": "color_card_bg",
+        "label": "t:settings_schema.colors.card_bg_label",
+        "default": "#ffffff"
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.typography.name",
+    "settings": [
+      {
+        "type": "select",
+        "id": "font_heading",
+        "label": "t:settings_schema.typography.heading_label",
+        "options": [
+          { "value": "playfair_display", "label": "Playfair Display" },
+          { "value": "cormorant_garamond", "label": "Cormorant Garamond" },
+          { "value": "libre_baskerville", "label": "Libre Baskerville" },
+          { "value": "system", "label": "System Font" }
+        ],
+        "default": "playfair_display"
+      },
+      {
+        "type": "select",
+        "id": "font_body",
+        "label": "t:settings_schema.typography.body_label",
+        "options": [
+          { "value": "inter", "label": "Inter" },
+          { "value": "dm_sans", "label": "DM Sans" },
+          { "value": "open_sans", "label": "Open Sans" },
+          { "value": "system", "label": "System Font" }
+        ],
+        "default": "inter"
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.layout.name",
+    "settings": [
+      {
+        "type": "range",
+        "id": "container_max_width",
+        "label": "t:settings_schema.layout.container_width_label",
+        "min": 1000,
+        "max": 1600,
+        "step": 40,
+        "unit": "px",
+        "default": 1280
+      },
+      {
+        "type": "range",
+        "id": "section_spacing",
+        "label": "t:settings_schema.layout.section_spacing_label",
+        "min": 40,
+        "max": 160,
+        "step": 8,
+        "unit": "px",
+        "default": 80
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.wholesale.name",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "wholesale_enabled",
+        "label": "t:settings_schema.wholesale.enabled_label",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "wholesale_email",
+        "label": "t:settings_schema.wholesale.email_label",
+        "default": "wholesale@atelier.example.com"
+      },
+      {
+        "type": "number",
+        "id": "wholesale_min_order",
+        "label": "t:settings_schema.wholesale.min_order_label",
+        "default": 50,
+        "min": 1
+      },
+      {
+        "type": "richtext",
+        "id": "wholesale_intro",
+        "label": "t:settings_schema.wholesale.intro_label",
+        "default": "<p>We partner with boutiques, costume departments, and interior designers worldwide. Minimum order: 50 units. Lead time: 8-12 weeks.</p>"
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.brand.name",
+    "settings": [
+      {
+        "type": "text",
+        "id": "brand_name",
+        "label": "t:settings_schema.brand.name_label",
+        "default": "Atelier Couture"
+      },
+      {
+        "type": "text",
+        "id": "brand_tagline",
+        "label": "t:settings_schema.brand.tagline_label",
+        "default": "Artisanal Sewing & Catering"
+      },
+      {
+        "type": "image_picker",
+        "id": "brand_logo",
+        "label": "t:settings_schema.brand.logo_label"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "t:settings_schema.brand.favicon_label"
+      },
+      {
+        "type": "url",
+        "id": "instagram_url",
+        "label": "Instagram URL",
+        "default": "https://instagram.com/ateliercouture"
+      },
+      {
+        "type": "url",
+        "id": "pinterest_url",
+        "label": "Pinterest URL",
+        "default": "https://pinterest.com/ateliercouture"
+      },
+      {
+        "type": "url",
+        "id": "linkedin_url",
+        "label": "LinkedIn URL",
+        "default": "https://linkedin.com/company/ateliercouture"
+      },
+      {
+        "type": "url",
+        "id": "email_url",
+        "label": "Email URL",
+        "default": "mailto:hello@ateliercouture.com"
+      }
+    ]
+  }
+]
