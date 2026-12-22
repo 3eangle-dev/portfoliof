@@ -1,0 +1,75 @@
+{% comment %} Hero Section {% endcomment %}
+<section class="hero section--hero" data-section-id="{{ section.id }}" data-section-type="hero" aria-labelledby="hero-title">
+  <div class="container">
+    <div class="hero__content animate-on-scroll">
+      {% if section.settings.badge_text != blank %}
+        <span class="hero__badge">{{ section.settings.badge_text }}</span>
+      {% endif %}
+      <h1 id="hero-title" class="hero__title animate-on-scroll animate-delay-1">{{ section.settings.title }}</h1>
+      {% if section.settings.subtitle != blank %}
+        <p class="hero__description animate-on-scroll animate-delay-2">{{ section.settings.subtitle }}</p>
+      {% endif %}
+      <div class="hero__actions animate-on-scroll animate-delay-3">
+        {% if section.settings.primary_button_text != blank and section.settings.primary_button_link != blank %}
+          <a href="{{ section.settings.primary_button_link }}" class="btn btn--primary">{{ section.settings.primary_button_text }}</a>
+        {% endif %}
+        {% if section.settings.secondary_button_text != blank and section.settings.secondary_button_link != blank %}
+          <a href="{{ section.settings.secondary_button_link }}" class="btn btn--outline">{{ section.settings.secondary_button_text }}</a>
+        {% endif %}
+      </div>
+      {% if section.settings.show_stats %}
+        <div class="hero__stats animate-on-scroll animate-delay-4">
+          {% for i in (1..4) %}
+            {% assign stat_number = section.settings["stat_" | append: i | append: "_number"] %}
+            {% assign stat_label = section.settings["stat_" | append: i | append: "_label"] %}
+            {% if stat_number != blank and stat_label != blank %}
+              <div class="hero__stat">
+                <div class="hero__stat-number">{{ stat_number }}</div>
+                <div class="hero__stat-label">{{ stat_label }}</div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+  {% if section.settings.background_image != blank %}
+    <div class="hero__background" aria-hidden="true">
+      <img src="{{ section.settings.background_image | image_url: width: 1920 }}" alt="" loading="eager">
+    </div>
+  {% endif %}
+</section>
+
+<style>
+  .hero__background { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+  .hero__background img { width: 100%; height: 100%; object-fit: cover; opacity: 0.15; }
+</style>
+
+{% schema %}
+{
+  "name": "t:sections.hero.name",
+  "tag": "section",
+  "class": "hero-section",
+  "settings": [
+    { "type": "text", "id": "badge_text", "label": "t:sections.hero.badge_label", "default": "Artisanal Excellence Since 2015" },
+    { "type": "text", "id": "title", "label": "t:sections.hero.title_label", "default": "Handcrafted Sewing & Artisanal Catering" },
+    { "type": "textarea", "id": "subtitle", "label": "t:sections.hero.subtitle_label", "default": "We create bespoke leather goods, cinema costumes, and upcycled collections for boutiques worldwide. Every piece tells a story of craftsmanship." },
+    { "type": "text", "id": "primary_button_text", "label": "t:sections.hero.primary_btn_text_label", "default": "View Portfolio" },
+    { "type": "url", "id": "primary_button_link", "label": "t:sections.hero.primary_btn_link_label", "default": "/pages/portfolio" },
+    { "type": "text", "id": "secondary_button_text", "label": "t:sections.hero.secondary_btn_text_label", "default": "Wholesale Inquiry" },
+    { "type": "url", "id": "secondary_button_link", "label": "t:sections.hero.secondary_btn_link_label", "default": "/pages/wholesale" },
+    { "type": "checkbox", "id": "show_stats", "label": "t:sections.hero.show_stats_label", "default": true },
+    { "type": "header", "content": "t:sections.hero.stats_header" },
+    { "type": "text", "id": "stat_1_number", "label": "t:sections.hero.stat_1_number_label", "default": "150+" },
+    { "type": "text", "id": "stat_1_label", "label": "t:sections.hero.stat_1_label_label", "default": "Projects Completed" },
+    { "type": "text", "id": "stat_2_number", "label": "t:sections.hero.stat_2_number_label", "default": "50+" },
+    { "type": "text", "id": "stat_2_label", "label": "t:sections.hero.stat_2_label_label", "default": "Wholesale Orders" },
+    { "type": "text", "id": "stat_3_number", "label": "t:sections.hero.stat_3_number_label", "default": "8" },
+    { "type": "text", "id": "stat_3_label", "label": "t:sections.hero.stat_3_label_label", "default": "Cinema Productions" },
+    { "type": "text", "id": "stat_4_number", "label": "t:sections.hero.stat_4_number_label", "default": "100%" },
+    { "type": "text", "id": "stat_4_label", "label": "t:sections.hero.stat_4_label_label", "default": "Artisanal" },
+    { "type": "image_picker", "id": "background_image", "label": "t:sections.hero.bg_image_label" }
+  ],
+  "presets": [{ "name": "t:sections.hero.preset_name", "category": "t:sections.hero.preset_category" }]
+}
+{% endschema %}

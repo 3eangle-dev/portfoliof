@@ -1,0 +1,135 @@
+{% comment %} Project Detail Section - for individual project pages {% endcomment %}
+{% if page.handle contains 'project-' or template contains 'project' %}
+<section class="project-detail section" data-section-id="{{ section.id }}" data-section-type="project-detail" aria-labelledby="project-title">
+  <div class="container">
+    <div class="project-detail__gallery animate-on-scroll">
+      {% if section.settings.main_image != blank %}
+        <div class="project-detail__main-image">
+          <img src="{{ section.settings.main_image | image_url: width: 1200 }}" alt="{{ section.settings.main_image_alt | escape }}" loading="eager">
+        </div>
+      {% endif %}
+
+      {% if section.settings.gallery_images != blank %}
+        <div class="project-detail__thumbnails" role="group" aria-label="{{ 'project.gallery_label' | t }}">
+          {% for image in section.settings.gallery_images %}
+            <button class="project-detail__thumb" data-full="{{ image | image_url: width: 1200 }}" aria-label="{{ 'project.view_image' | t }} {{ forloop.index }}">
+              <img src="{{ image | image_url: width: 200 }}" alt="" loading="lazy">
+            </button>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="project-detail__content animate-on-scroll animate-delay-1">
+      <header class="project-detail__header">
+        <span class="project-detail__category">{{ section.settings.category_label }}</span>
+        <h1 id="project-title">{{ section.settings.title }}</h1>
+        {% if section.settings.client != blank %}
+          <p class="project-detail__client">{{ 'project.client' | t }}: {{ section.settings.client }}</p>
+        {% endif %}
+      </header>
+
+      {% if section.settings.description != blank %}
+        <div class="project-detail__description">
+          {{ section.settings.description }}
+        </div>
+      {% endif %}
+
+      <div class="project-detail__specs">
+        <h3>{{ 'project.specifications' | t }}</h3>
+        <dl class="project-detail__spec-list">
+          {% if section.settings.materials != blank %}
+            <div>
+              <dt>{{ 'project.materials' | t }}</dt>
+              <dd>{{ section.settings.materials }}</dd>
+            </div>
+          {% endif %}
+          {% if section.settings.techniques != blank %}
+            <div>
+              <dt>{{ 'project.techniques' | t }}</dt>
+              <dd>{{ section.settings.techniques }}</dd>
+            </div>
+          {% endif %}
+          {% if section.settings.dimensions != blank %}
+            <div>
+              <dt>{{ 'project.dimensions' | t }}</dt>
+              <dd>{{ section.settings.dimensions }}</dd>
+            </div>
+          {% endif %}
+          {% if section.settings.lead_time != blank %}
+            <div>
+              <dt>{{ 'project.lead_time' | t }}</dt>
+              <dd>{{ section.settings.lead_time }}</dd>
+            </div>
+          {% endif %}
+          {% if section.settings.upcycled %}
+            <div>
+              <dt>{{ 'project.upcycled' | t }}</dt>
+              <dd>{{ 'project.yes' | t }}</dd>
+            </div>
+          {% endif %}
+          {% if section.settings.cinema_credits != blank %}
+            <div>
+              <dt>{{ 'project.cinema_credits' | t }}</dt>
+              <dd>{{ section.settings.cinema_credits }}</dd>
+            </div>
+          {% endif %}
+        </dl>
+      </div>
+
+      {% if section.settings.tags != blank %}
+        <div class="project-detail__tags">
+          {% for tag in section.settings.tags %}
+            <span class="project-card__tag">{{ tag }}</span>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="project-detail__actions">
+        {% if section.settings.inquiry_text != blank and section.settings.inquiry_link != blank %}
+          <a href="{{ section.settings.inquiry_link }}" class="btn btn--primary">{{ section.settings.inquiry_text }}</a>
+        {% endif %}
+        {% if section.settings.wholesale_inquiry_text != blank and section.settings.wholesale_inquiry_link != blank %}
+          <a href="{{ section.settings.wholesale_inquiry_link }}" class="btn btn--wholesale">{{ section.settings.wholesale_inquiry_text }}</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:sections.project_detail.name",
+  "tag": "section",
+  "class": "project-detail-section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "t:sections.project_detail.title_label", "default": "Project Title" },
+    { "type": "select", "id": "category", "label": "t:sections.project_detail.category_label", "options": [
+      { "value": "sewing", "label": "t:sections.project_detail.cat_sewing" },
+      { "value": "catering", "label": "t:sections.project_detail.cat_catering" },
+      { "value": "cinema", "label": "t:sections.project_detail.cat_cinema" },
+      { "value": "wholesale", "label": "t:sections.project_detail.cat_wholesale" },
+      { "value": "custom", "label": "t:sections.project_detail.cat_custom" }
+    ], "default": "sewing" },
+    { "type": "text", "id": "category_label", "label": "t:sections.project_detail.category_label_label", "default": "Custom Sewing" },
+    { "type": "image_picker", "id": "main_image", "label": "t:sections.project_detail.main_image_label" },
+    { "type": "text", "id": "main_image_alt", "label": "t:sections.project_detail.main_image_alt_label" },
+    { "type": "text", "id": "gallery_images", "label": "t:sections.project_detail.gallery_images_label", "info": "t:sections.project_detail.gallery_images_info" },
+    { "type": "textarea", "id": "description", "label": "t:sections.project_detail.description_label" },
+    { "type": "text", "id": "client", "label": "t:sections.project_detail.client_label" },
+    { "type": "textarea", "id": "materials", "label": "t:sections.project_detail.materials_label" },
+    { "type": "textarea", "id": "techniques", "label": "t:sections.project_detail.techniques_label" },
+    { "type": "text", "id": "dimensions", "label": "t:sections.project_detail.dimensions_label" },
+    { "type": "text", "id": "lead_time", "label": "t:sections.project_detail.lead_time_label" },
+    { "type": "checkbox", "id": "upcycled", "label": "t:sections.project_detail.upcycled_label", "default": false },
+    { "type": "textarea", "id": "cinema_credits", "label": "t:sections.project_detail.cinema_credits_label" },
+    { "type": "text", "id": "tags", "label": "t:sections.project_detail.tags_label", "info": "t:sections.project_detail.tags_info" },
+    { "type": "text", "id": "inquiry_text", "label": "t:sections.project_detail.inquiry_text_label", "default": "Inquire About This Project" },
+    { "type": "url", "id": "inquiry_link", "label": "t:sections.project_detail.inquiry_link_label", "default": "/pages/contact?type=project" },
+    { "type": "text", "id": "wholesale_inquiry_text", "label": "t:sections.project_detail.wholesale_inquiry_text_label", "default": "Wholesale Inquiry" },
+    { "type": "url", "id": "wholesale_inquiry_link", "label": "t:sections.project_detail.wholesale_inquiry_link_label", "default": "/pages/wholesale" }
+  ],
+  "presets": [{ "name": "t:sections.project_detail.preset_name", "category": "t:sections.project_detail.preset_category" }]
+}
+{% endschema %}

@@ -1,0 +1,82 @@
+{% comment %} Testimonials Section {% endcomment %}
+{% if section.settings.testimonials.size > 0 %}
+<section class="testimonials section" data-section-id="{{ section.id }}" data-section-type="testimonials" aria-labelledby="testimonials-title">
+  <div class="container">
+    <header class="section-header text-center mb-xl">
+      <h2 id="testimonials-title" class="animate-on-scroll">{{ section.settings.title }}</h2>
+      {% if section.settings.subtitle != blank %}
+        <p class="animate-on-scroll animate-delay-1" style="opacity: 0.7;">{{ section.settings.subtitle }}</p>
+      {% endif %}
+    </header>
+
+    <div class="testimonials__slider" data-slider>
+      <div class="testimonials__track" role="list" aria-label="{{ section.settings.title }}">
+        {% for testimonial in section.settings.testimonials %}
+          <article class="testimonial testimonials__slide" role="listitem">
+            <div class="testimonial__content">
+              {% if testimonial.rating != blank %}
+                <div class="testimonial__rating" aria-label="{{ testimonial.rating }} out of 5 stars">
+                  {% for i in (1..5) %}
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="{{ i <= testimonial.rating ? 'currentColor' : 'none' }}" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                  {% endfor %}
+                </div>
+              {% endif %}
+              <blockquote class="testimonial__quote">{{ testimonial.quote }}</blockquote>
+              <footer class="testimonial__author">
+                {% if testimonial.avatar != blank %}
+                  <img src="{{ testimonial.avatar | image_url: width: 60 }}" alt="" class="testimonial__avatar" loading="lazy">
+                {% else %}
+                  <div class="testimonial__avatar" style="background: var(--color-primary);">{{ testimonial.name | slice: 0, 1 }}</div>
+                {% endif %}
+                <div class="testimonial__author-info">
+                  <cite class="testimonial__name">{{ testimonial.name }}</cite>
+                  {% if testimonial.role != blank %}
+                    <p class="testimonial__role">{{ testimonial.role }}</p>
+                  {% endif %}
+                  {% if testimonial.company != blank %}
+                    <p class="testimonial__company">{{ testimonial.company }}</p>
+                  {% endif %}
+                </div>
+              </footer>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+
+      {% if section.settings.testimonials.size > 1 %}
+        <div class="testimonials__controls" aria-label="{{ 'testimonials.slider_controls' | t }}">
+          <button class="testimonials__nav testimonials__nav--prev" aria-label="{{ 'testimonials.previous' | t }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+          <div class="testimonials__dots" role="tablist" aria-label="{{ 'testimonials.slide_indicators' | t }}"></div>
+          <button class="testimonials__nav testimonials__nav--next" aria-label="{{ 'testimonials.next' | t }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:sections.testimonials.name",
+  "tag": "section",
+  "class": "testimonials-section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "t:sections.testimonials.title_label", "default": "Trusted by Artisans Worldwide" },
+    { "type": "textarea", "id": "subtitle", "label": "t:sections.testimonials.subtitle_label", "default": "Don't just take our word for it — hear from the boutiques, designers, and production teams we've partnered with." },
+    { "type": "header", "content": "t:sections.testimonials.testimonials_header" },
+    { "type": "repeatable", "id": "testimonials", "label": "t:sections.testimonials.testimonials_label", "settings": [
+      { "type": "text", "id": "quote", "label": "t:sections.testimonials.quote_label", "default": "Exceptional quality and attention to detail. Our boutique's best-selling collection came from this atelier." },
+      { "type": "number", "id": "rating", "label": "t:sections.testimonials.rating_label", "default": 5, "min": 1, "max": 5, "step": 1 },
+      { "type": "text", "id": "name", "label": "t:sections.testimonials.name_label", "default": "Client Name" },
+      { "type": "text", "id": "role", "label": "t:sections.testimonials.role_label", "default": "Creative Director" },
+      { "type": "text", "id": "company", "label": "t:sections.testimonials.company_label", "default": "Boutique Name" },
+      { "type": "image_picker", "id": "avatar", "label": "t:sections.testimonials.avatar_label" }
+    ]}
+  ],
+  "presets": [{
+    "name": "t:sections.testimonials.preset_name",
+    "category": "t:sections.testimonials.preset_category",
+    "settings": { "testimonials": [{}, {}, {}] }
+  }]
+}
+{% endschema %}

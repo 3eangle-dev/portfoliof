@@ -1,0 +1,86 @@
+{% comment %} About Section {% endcomment %}
+<section class="about section" data-section-id="{{ section.id }}" data-section-type="about" aria-labelledby="about-title">
+  <div class="container">
+    <div class="about__content">
+      <div class="about__image animate-on-scroll">
+        {% if section.settings.image != blank %}
+          <img src="{{ section.settings.image | image_url: width: 800 }}" alt="{{ section.settings.image_alt | escape }}" style="border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);">
+        {% else %}
+          <div style="aspect-ratio: 3/4; border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--color-primary), var(--color-accent)); display: flex; align-items: center; justify-content: center; color: #1a1a1a; font-family: var(--font-heading); font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 500; text-align: center; padding: var(--space-xl);">Our Workshop</div>
+        {% endif %}
+      </div>
+      <div class="about__text animate-on-scroll animate-delay-1">
+        <h2 id="about-title">{{ section.settings.title }}</h2>
+        <div class="about__story">
+          {{ section.settings.story }}
+        </div>
+        {% if section.settings.values != blank %}
+          <div class="about__values">
+            <h3>{{ 'about.values_title' | t }}</h3>
+            <ul>
+              {% for value in section.settings.values %}
+                <li>{{ value }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+        {% if section.settings.signature != blank %}
+          <div class="about__signature">
+            <p>{{ section.settings.signature }}</p>
+            {% if section.settings.signature_name != blank %}
+              <cite>{{ section.settings.signature_name }}</cite>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if section.settings.show_team %}
+      <div class="about__team" style="margin-top: var(--space-2xl);">
+        <h3 class="text-center animate-on-scroll">{{ 'about.team_title' | t }}</h3>
+        <div class="team-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-lg); margin-top: var(--space-lg);">
+          {% for member in section.settings.team_members %}
+            <article class="team-member animate-on-scroll">
+              {% if member.image != blank %}
+                <img src="{{ member.image | image_url: width: 300 }}" alt="{{ member.name | escape }}" style="width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; margin-bottom: var(--space-md);">
+              {% else %}
+                <div style="width: 100%; aspect-ratio: 1; border-radius: 50%; background: var(--color-border); display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-md); font-size: 3rem;">{{ member.name | slice: 0, 1 }}</div>
+              {% endif %}
+              <h4>{{ member.name }}</h4>
+              <p style="opacity: 0.7; font-size: var(--text-sm);">{{ member.role }}</p>
+              {% if member.bio != blank %}
+                <p style="font-size: var(--text-sm); margin-top: var(--space-xs);">{{ member.bio }}</p>
+              {% endif %}
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.about.name",
+  "tag": "section",
+  "class": "about-section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "t:sections.about.title_label", "default": "Our Story" },
+    { "type": "image_picker", "id": "image", "label": "t:sections.about.image_label" },
+    { "type": "text", "id": "image_alt", "label": "t:sections.about.image_alt_label" },
+    { "type": "richtext", "id": "story", "label": "t:sections.about.story_label", "default": "<p>Founded in 2015, our atelier began with a single sewing machine and a vision: to create pieces that honor traditional craftsmanship while embracing modern design.</p><p>Today, we serve boutiques, film productions, and interior designers across the globe. Every item leaves our workshop having been touched by hands that understand the difference between making and crafting.</p>" },
+    { "type": "textarea", "id": "values", "label": "t:sections.about.values_label", "default": "Sustainable materials & upcycling\nHand-finished details\nTransparent production\nFair wages for artisans\nTimeless over trendy" },
+    { "type": "textarea", "id": "signature", "label": "t:sections.about.signature_label", "default": "Every stitch tells a story. We're honored to help you tell yours." },
+    { "type": "text", "id": "signature_name", "label": "t:sections.about.signature_name_label", "default": "Founder & Creative Director" },
+    { "type": "checkbox", "id": "show_team", "label": "t:sections.about.show_team_label", "default": true },
+    { "type": "header", "content": "t:sections.about.team_header" },
+    { "type": "repeatable", "id": "team_members", "label": "t:sections.about.team_members_label", "settings": [
+      { "type": "text", "id": "name", "label": "t:sections.about.member_name_label" },
+      { "type": "text", "id": "role", "label": "t:sections.about.member_role_label" },
+      { "type": "textarea", "id": "bio", "label": "t:sections.about.member_bio_label" },
+      { "type": "image_picker", "id": "image", "label": "t:sections.about.member_image_label" }
+    ]}
+  ],
+  "presets": [{ "name": "t:sections.about.preset_name", "category": "t:sections.about.preset_category" }]
+}
+{% endschema %}

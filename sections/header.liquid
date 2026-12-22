@@ -1,0 +1,61 @@
+{% comment %} Header Section {% endcomment %}
+<header class="header" role="banner" data-section-id="{{ section.id }}" data-section-type="header">
+  <div class="header__inner">
+    <div class="header__logo">
+      {% if settings.brand_logo %}
+        <img class="header__logo-image" src="{{ settings.brand_logo | image_url: width: 180 }}" alt="{{ settings.brand_name }}" loading="lazy">
+      {% else %}
+        <span class="header__logo-text">{{ settings.brand_name }}</span>
+      {% endif %}
+    </div>
+
+    <nav class="header__nav" role="navigation" aria-label="{{ 'header.navigation_label' | t }}">
+      {% for link in linklists.main-menu.links %}
+        <a href="{{ link.url }}" class="header__nav-link{% if link.active %} header__nav-link--wholesale{% endif %}" {% if link.active %}aria-current="page"{% endif %}>{{ link.title }}</a>
+      {% endfor %}
+    </nav>
+
+    <div class="header__actions">
+      <button class="header__search-btn" data-search-trigger aria-label="{{ 'header.search_label' | t }}" aria-controls="search-modal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </button>
+
+      <a href="{{ routes.cart_url }}" class="header__cart-btn" data-cart-trigger aria-label="{{ 'header.cart_label' | t }}" aria-controls="cart-drawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+        <span class="cart-count visually-hidden">{{ cart.item_count }}</span>
+      </a>
+
+      <button class="header__mobile-toggle" aria-label="{{ 'header.menu_label' | t }}" aria-expanded="false" aria-controls="mobile-menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  {% comment %} Mobile Menu {% endcomment %}
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="{{ 'header.mobile_menu_label' | t }}" aria-hidden="true">
+    <button class="mobile-menu__close" aria-label="{{ 'header.close_label' | t }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+    <nav class="mobile-menu__nav" role="navigation">
+      {% for link in linklists.main-menu.links %}
+        <a href="{{ link.url }}" class="mobile-menu__link{% if link.active %} mobile-menu__link--wholesale{% endif %}">{{ link.title }}</a>
+      {% endfor %}
+      {% if settings.wholesale_enabled %}
+        <a href="{{ routes.wholesale_url }}" class="mobile-menu__link mobile-menu__link--wholesale">{{ 'header.wholesale_portal' | t }}</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "t:sections.header.name",
+  "tag": "header",
+  "class": "header-section",
+  "settings": [],
+  "blocks": [],
+  "presets": [{ "name": "t:sections.header.preset_name", "category": "t:sections.header.preset_category" }]
+}
+{% endschema %}

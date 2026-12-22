@@ -1,0 +1,100 @@
+{% comment %} Services Section {% endcomment %}
+<section class="services section" data-section-id="{{ section.id }}" data-section-type="services" aria-labelledby="services-title">
+  <div class="container">
+    <header class="section-header text-center mb-xl">
+      <h2 id="services-title" class="animate-on-scroll">{{ section.settings.title }}</h2>
+      {% if section.settings.subtitle != blank %}
+        <p class="animate-on-scroll animate-delay-1" style="opacity: 0.7;">{{ section.settings.subtitle }}</p>
+      {% endif %}
+    </header>
+
+    <div class="services__categories">
+      {% for block in section.blocks %}
+        <article class="service-category animate-on-scroll">
+          <header class="service-category__header">
+            {% if block.settings.icon != blank %}
+              {{ block.settings.icon }}
+            {% else %}
+              <svg class="service-category__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+            {% endif %}
+            <h3 class="service-category__title">{{ block.settings.category_title }}</h3>
+          </header>
+          <div class="service-list">
+            {% for item in block.settings.services %}
+              <div class="service-item">
+                <div>
+                  <h4 class="service-item__name">{{ item.name }}</h4>
+                  {% if item.description != blank %}
+                    <p class="service-item__description">{{ item.description }}</p>
+                  {% endif %}
+                  <div class="service-item__meta">
+                    {% if item.lead_time != blank %}
+                      <span>{{ 'services.lead_time' | t }}: {{ item.lead_time }}</span>
+                    {% endif %}
+                    {% if item.upcycled %}
+                      <span>{{ 'services.upcycled' | t }}</span>
+                    {% endif %}
+                    {% if item.customizable %}
+                      <span>{{ 'services.customizable' | t }}</span>
+                    {% endif %}
+                  </div>
+                </div>
+                {% if item.price != blank %}
+                  <span class="service-item__price">{{ item.price }}</span>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+          {% if block.settings.cta_text != blank and block.settings.cta_link != blank %}
+            <a href="{{ block.settings.cta_link }}" class="btn btn--primary" style="margin-top: var(--space-lg); display: inline-block;">{{ block.settings.cta_text }}</a>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.services.name",
+  "tag": "section",
+  "class": "services-section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "t:sections.services.title_label", "default": "Our Services" },
+    { "type": "textarea", "id": "subtitle", "label": "t:sections.services.subtitle_label", "default": "From bespoke leather goods to artisanal catering — every service is delivered with the same dedication to craft." }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "t:sections.services.block_category_name",
+      "settings": [
+        { "type": "text", "id": "category_title", "label": "t:sections.services.block_category_title_label", "default": "Custom Sewing" },
+        { "type": "html", "id": "icon", "label": "t:sections.services.block_icon_label", "info": "t:sections.services.block_icon_info" },
+        { "type": "text", "id": "cta_text", "label": "t:sections.services.block_cta_text_label" },
+        { "type": "url", "id": "cta_link", "label": "t:sections.services.block_cta_link_label" },
+        { "type": "header", "content": "t:sections.services.services_header" },
+        { "type": "repeatable", "id": "services", "label": "t:sections.services.services_label", "settings": [
+          { "type": "text", "id": "name", "label": "t:sections.services.service_name_label", "default": "Service Name" },
+          { "type": "textarea", "id": "description", "label": "t:sections.services.service_description_label" },
+          { "type": "text", "id": "price", "label": "t:sections.services.service_price_label", "placeholder": "From $XXX" },
+          { "type": "text", "id": "lead_time", "label": "t:sections.services.service_lead_time_label", "placeholder": "8-12 weeks" },
+          { "type": "checkbox", "id": "upcycled", "label": "t:sections.services.service_upcycled_label", "default": false },
+          { "type": "checkbox", "id": "customizable", "label": "t:sections.services.service_customizable_label", "default": true }
+        ]}
+      ]
+    }
+  ],
+  "block_presets": [
+    {
+      "name": "t:sections.services.block_preset_sewing",
+      "settings": { "category_title": "Custom Sewing & Leather Goods" }
+    },
+    {
+      "name": "t:sections.services.block_preset_catering",
+      "settings": { "category_title": "Artisanal Catering" }
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "t:sections.services.preset_name", "category": "t:sections.services.preset_category", "blocks": [{ "type": "category" }, { "type": "category" }] }]
+}
+{% endschema %}

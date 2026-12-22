@@ -1,0 +1,21 @@
+{% comment %} Project Detail Page Template {% endcomment %}
+{% layout 'theme' %}
+
+<div class="page-width">
+  <main id="MainContent" class="main-content" role="main">
+    <div class="page-container">
+      {% section 'page-header' %}
+      <div class="page__content">
+        {% section 'project-detail' %}
+        {% section 'portfolio-grid' %}
+      </div>
+    </div>
+  </main>
+</div>
+
+{% schema %}
+{
+  "name": "t:templates.page.project.name",
+  "class": "page page--project"
+}
+{% endschema %}

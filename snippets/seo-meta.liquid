@@ -1,0 +1,54 @@
+{% comment %} SEO Meta Tags Snippet {% endcomment %}
+{% assign seo_title = page_title | default: shop.name | append: ' | ' | append: settings.brand_tagline %}
+{% assign seo_description = page_description | default: settings.brand_tagline %}
+{% assign seo_image = page_image | default: settings.brand_logo | default: shop.brand.logo %}
+{% assign seo_url = canonical_url | default: request.url %}
+{% assign seo_type = page_type | default: 'website' %}
+
+<title>{{ seo_title }}</title>
+<meta name="description" content="{{ seo_description | strip_html | truncate: 160 }}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+{% if settings.favicon %}
+  <link rel="icon" href="{{ settings.favicon | image_url }}" type="image/x-icon">
+{% endif %}
+
+<meta property="og:type" content="{{ seo_type }}">
+<meta property="og:title" content="{{ page_title | default: shop.name }}">
+<meta property="og:description" content="{{ seo_description }}">
+<meta property="og:url" content="{{ seo_url }}">
+{% if seo_image %}
+  <meta property="og:image" content="{{ seo_image | image_url: width: 1200 }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ page_title | default: shop.name }}">
+{% endif %}
+<meta property="og:site_name" content="{{ shop.name }}">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page_title | default: shop.name }}">
+<meta name="twitter:description" content="{{ seo_description }}">
+{% if seo_image %}
+  <meta name="twitter:image" content="{{ seo_image | image_url: width: 1200 }}">
+{% endif %}
+
+<link rel="canonical" href="{{ seo_url }}">
+
+{% if template contains 'collection' and collection.handle != 'all' %}
+  <meta name="robots" content="index, follow">
+{% elsif template contains 'product' %}
+  <meta name="robots" content="index, follow">
+{% elsif template contains 'blog' or template contains 'article' %}
+  <meta name="robots" content="index, follow">
+{% elsif template contains 'search' or template contains '404' %}
+  <meta name="robots" content="noindex, follow">
+{% else %}
+  <meta name="robots" content="index, follow">
+{% endif %}
+
+{% if settings.brand_name %}
+  <meta name="application-name" content="{{ settings.brand_name }}">
+  <meta name="apple-mobile-web-app-title" content="{{ settings.brand_name }}">
+  <meta name="msapplication-TileColor" content="{{ settings.color_primary | remove: '#' }}">
+  <meta name="theme-color" content="{{ settings.color_primary }}">
+{% endif %}

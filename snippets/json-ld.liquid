@@ -1,0 +1,127 @@
+{% comment %} JSON-LD Structured Data Snippet {% endcomment %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "{{ settings.brand_name | escape }}",
+  "url": "{{ shop.url }}",
+  "logo": "{{ settings.brand_logo | image_url: width: 512 }}",
+  "sameAs": [
+    {% if settings.instagram_url %}"{{ settings.instagram_url }}"{% endif %},
+    {% if settings.pinterest_url %}"{{ settings.pinterest_url }}"{% endif %},
+    {% if settings.linkedin_url %}"{{ settings.linkedin_url }}"{% endif %}
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "{{ settings.phone | escape }}",
+    "contactType": "customer service",
+    "availableLanguage": ["English"]
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Workshop District",
+    "addressRegion": "Creative City",
+    "postalCode": "12345",
+    "addressCountry": "US"
+  }
+}
+</script>
+
+{% if template contains 'product' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "{{ product.title | escape }}",
+  "description": "{{ product.description | strip_html | truncate: 300 | escape }}",
+  "image": "{{ product.featured_image | image_url: width: 800 }}",
+  "brand": {
+    "@type": "Brand",
+    "name": "{{ settings.brand_name | escape }}"
+  },
+  "offers": {
+    "@type": "AggregateOffer",
+    "priceCurrency": "{{ cart.currency.iso_code }}",
+    "lowPrice": "{{ product.price_min | money_without_currency }}",
+    "highPrice": "{{ product.price_max | money_without_currency }}",
+    "availability": "https://schema.org/InStock",
+    "seller": {
+      "@type": "Organization",
+      "name": "{{ settings.brand_name | escape }}"
+    }
+  }
+}
+</script>
+{% endif %}
+
+{% if template contains 'article' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "{{ article.title | escape }}",
+  "image": "{{ article.image | image_url: width: 1200 }}",
+  "author": {
+    "@type": "Person",
+    "name": "{{ article.author.name | escape }}"
+  },
+  "datePublished": "{{ article.published_at | date: '%Y-%m-%d' }}",
+  "dateModified": "{{ article.updated_at | date: '%Y-%m-%d' }}",
+  "publisher": {
+    "@type": "Organization",
+    "name": "{{ settings.brand_name | escape }}",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "{{ settings.brand_logo | image_url: width: 512 }}"
+    }
+  }
+}
+</script>
+{% endif %}
+
+{% if template contains 'page' and page.handle == 'wholesale' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Wholesale Manufacturing Partnership",
+  "provider": {
+    "@type": "Organization",
+    "name": "{{ settings.brand_name | escape }}",
+    "url": "{{ shop.url }}"
+  },
+  "description": "{{ 'wholesale.schema_description' | t | escape }}",
+  "areaServed": "Worldwide",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Wholesale Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Custom Sewing & Leather Goods",
+          "description": "{{ 'wholesale.service_sewing' | t | escape }}"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Cinema Costume Production",
+          "description": "{{ 'wholesale.service_cinema' | t | escape }}"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Artisanal Catering",
+          "description": "{{ 'wholesale.service_catering' | t | escape }}"
+        }
+      }
+    ]
+  }
+}
+</script>
+{% endif %}

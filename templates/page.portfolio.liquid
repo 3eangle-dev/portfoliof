@@ -1,0 +1,20 @@
+{% comment %} Portfolio Page Template {% endcomment %}
+{% layout 'theme' %}
+
+<div class="page-width">
+  <main id="MainContent" class="main-content" role="main">
+    <div class="page-container">
+      {% section 'page-header' %}
+      <div class="page__content">
+        {% section 'portfolio-grid' %}
+      </div>
+    </div>
+  </main>
+</div>
+
+{% schema %}
+{
+  "name": "t:templates.page.portfolio.name",
+  "class": "page page--portfolio"
+}
+{% endschema %}

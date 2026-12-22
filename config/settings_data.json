@@ -1,0 +1,27 @@
+{
+  "current": {
+    "color_background": "#faf9f6",
+    "color_text": "#1a1a1a",
+    "color_primary": "#d4a574",
+    "color_primary_hover": "#c49564",
+    "color_secondary": "#2d2d2d",
+    "color_accent": "#8b6f47",
+    "color_border": "#e8e4dc",
+    "color_card_bg": "#ffffff",
+    "font_heading": "playfair_display",
+    "font_body": "inter",
+    "container_max_width": 1280,
+    "section_spacing": 80,
+    "wholesale_enabled": true,
+    "wholesale_email": "wholesale@atelier.example.com",
+    "wholesale_min_order": 50,
+    "wholesale_intro": "<p>We partner with boutiques, costume departments, and interior designers worldwide. Minimum order: 50 units. Lead time: 8-12 weeks.</p>",
+    "brand_name": "Atelier Couture",
+    "brand_tagline": "Artisanal Sewing & Catering",
+    "instagram_url": "https://instagram.com/ateliercouture",
+    "pinterest_url": "https://pinterest.com/ateliercouture",
+    "linkedin_url": "https://linkedin.com/company/ateliercouture",
+    "email_url": "mailto:hello@ateliercouture.com"
+  },
+  "presets": {}
+}

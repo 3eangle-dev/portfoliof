@@ -1,0 +1,49 @@
+{% comment %} Wholesale Partnership Section {% endcomment %}
+{% if settings.wholesale_enabled %}
+<section class="wholesale-partnership section" data-section-id="{{ section.id }}" data-section-type="wholesale-partnership" aria-labelledby="wholesale-title">
+  <div class="container">
+    <div class="wholesale-partnership__content">
+      <div class="wholesale-partnership__text animate-on-scroll">
+        <h2 id="wholesale-title">{{ section.settings.title }}</h2>
+        <p style="opacity: 0.8; margin-bottom: var(--space-lg);">{{ section.settings.description }}</p>
+        <div class="wholesale-partnership__features">
+          {% for feature in section.settings.features %}
+            <div class="wholesale-partnership__feature">
+              <svg class="wholesale-partnership__feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+              <p class="wholesale-partnership__feature-text">{{ feature }}</p>
+            </div>
+          {% endfor %}
+        </div>
+        {% if section.settings.cta_text != blank and section.settings.cta_link != blank %}
+          <a href="{{ section.settings.cta_link }}" class="btn btn--wholesale" style="margin-top: var(--space-lg); display: inline-block;">{{ section.settings.cta_text }}</a>
+        {% endif %}
+      </div>
+      <div class="wholesale-partnership__visual animate-on-scroll animate-delay-1">
+        {% if section.settings.image != blank %}
+          <img src="{{ section.settings.image | image_url: width: 800 }}" alt="{{ section.settings.image_alt | escape }}" style="border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);">
+        {% else %}
+          <div style="aspect-ratio: 4/3; border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--color-primary), var(--color-accent)); display: flex; align-items: center; justify-content: center; color: #1a1a1a; font-family: var(--font-heading); font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 500; text-align: center; padding: var(--space-xl);">B2B Partnership</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:sections.wholesale_partnership.name",
+  "tag": "section",
+  "class": "wholesale-partnership-section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "t:sections.wholesale_partnership.title_label", "default": "Wholesale Partnerships" },
+    { "type": "textarea", "id": "description", "label": "t:sections.wholesale_partnership.description_label", "default": "We partner with boutiques, costume departments, and interior designers worldwide. Minimum order: 50 units. Lead time: 8-12 weeks. Let's create something exceptional together." },
+    { "type": "textarea", "id": "features", "label": "t:sections.wholesale_partnership.features_label", "default": "Dedicated account management\nVolume-based pricing tiers\nCustom material sourcing\nPrivate label & white label options\nFlexible net payment terms\nPriority production scheduling" },
+    { "type": "text", "id": "cta_text", "label": "t:sections.wholesale_partnership.cta_text_label", "default": "Become a Partner" },
+    { "type": "url", "id": "cta_link", "label": "t:sections.wholesale_partnership.cta_link_label", "default": "/pages/wholesale" },
+    { "type": "image_picker", "id": "image", "label": "t:sections.wholesale_partnership.image_label" },
+    { "type": "text", "id": "image_alt", "label": "t:sections.wholesale_partnership.image_alt_label" }
+  ],
+  "presets": [{ "name": "t:sections.wholesale_partnership.preset_name", "category": "t:sections.wholesale_partnership.preset_category" }]
+}
+{% endschema %}

@@ -1,0 +1,89 @@
+{% comment %} Footer Section {% endcomment %}
+<footer class="footer" role="contentinfo" data-section-id="{{ section.id }}" data-section-type="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <div class="footer__logo">
+        {% if settings.brand_logo %}
+          <img src="{{ settings.brand_logo | image_url: width: 200 }}" alt="{{ settings.brand_name }}" loading="lazy">
+        {% else %}
+          <span class="header__logo-text">{{ settings.brand_name }}</span>
+        {% endif %}
+      </div>
+      <p class="footer__tagline">{{ settings.brand_tagline }}</p>
+      <div class="footer__social">
+        {% if settings.instagram_url %}
+          <a href="{{ settings.instagram_url }}" class="footer__social-link" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          </a>
+        {% endif %}
+        {% if settings.pinterest_url %}
+          <a href="{{ settings.pinterest_url }}" class="footer__social-link" aria-label="Pinterest" target="_blank" rel="noopener noreferrer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="17" x2="12" y2="22"></line><path d="M5 17h14v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2z"></path><circle cx="12" cy="17" r="3"></circle></svg>
+          </a>
+        {% endif %}
+        {% if settings.linkedin_url %}
+          <a href="{{ settings.linkedin_url }}" class="footer__social-link" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+          </a>
+        {% endif %}
+        {% if settings.email_url %}
+          <a href="{{ settings.email_url }}" class="footer__social-link" aria-label="Email">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="footer__nav-group">
+      <h3 class="footer__heading">{{ 'footer.shop' | t }}</h3>
+      <nav class="footer__nav" aria-label="{{ 'footer.shop' | t }}">
+        {% for link in linklists.footer-shop.links %}
+          <a href="{{ link.url }}" class="footer__nav-link">{{ link.title }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+
+    <div class="footer__nav-group">
+      <h3 class="footer__heading">{{ 'footer.company' | t }}</h3>
+      <nav class="footer__nav" aria-label="{{ 'footer.company' | t }}">
+        {% for link in linklists.footer-company.links %}
+          <a href="{{ link.url }}" class="footer__nav-link">{{ link.title }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+
+    <div class="footer__nav-group">
+      <h3 class="footer__heading">{{ 'footer.wholesale' | t }}</h3>
+      <nav class="footer__nav" aria-label="{{ 'footer.wholesale' | t }}">
+        {% if settings.wholesale_enabled %}
+          <a href="{{ routes.wholesale_url }}" class="footer__nav-link">{{ 'footer.become_partner' | t }}</a>
+          <a href="{{ routes.wholesale_url }}#pricing" class="footer__nav-link">{{ 'footer.pricing' | t }}</a>
+          <a href="{{ routes.wholesale_url }}#process" class="footer__nav-link">{{ 'footer.process' | t }}</a>
+          <a href="{{ routes.contact_url }}?type=wholesale" class="footer__nav-link">{{ 'footer.contact_sales' | t }}</a>
+        {% else %}
+          <p class="footer__nav-link" style="opacity: 0.5;">{{ 'footer.coming_soon' | t }}</p>
+        {% endif %}
+      </nav>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copyright">&copy; {{ 'now' | date: '%Y' }} {{ settings.brand_name }}. {{ 'footer.rights_reserved' | t }}</p>
+      <nav class="footer__legal" aria-label="{{ 'footer.legal' | t }}">
+        {% for link in linklists.footer-legal.links %}
+          <a href="{{ link.url }}" class="footer__legal-link">{{ link.title }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "t:sections.footer.name",
+  "tag": "footer",
+  "class": "footer-section",
+  "settings": [],
+  "blocks": [],
+  "presets": [{ "name": "t:sections.footer.preset_name", "category": "t:sections.footer.preset_category" }]
+}
+{% endschema %}

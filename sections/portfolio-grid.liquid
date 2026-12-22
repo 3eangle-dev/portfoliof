@@ -1,0 +1,94 @@
+{% comment %} Portfolio Grid Section {% endcomment %}
+<section class="portfolio section" data-section-id="{{ section.id }}" data-section-type="portfolio-grid" aria-labelledby="portfolio-title">
+  <div class="container">
+    <header class="section-header text-center mb-xl">
+      <h2 id="portfolio-title" class="animate-on-scroll">{{ section.settings.title }}</h2>
+      {% if section.settings.subtitle != blank %}
+        <p class="animate-on-scroll animate-delay-1" style="opacity: 0.7;">{{ section.settings.subtitle }}</p>
+      {% endif %}
+    </header>
+
+    <div class="portfolio-filter animate-on-scroll animate-delay-2" role="group" aria-label="{{ 'portfolio.filter_label' | t }}">
+      <button class="portfolio-filter__btn portfolio-filter__btn--active" data-filter="all">{{ 'portfolio.filter_all' | t }}</button>
+      {% for category in section.settings.categories %}
+        <button class="portfolio-filter__btn" data-filter="{{ category.value }}">{{ category.label }}</button>
+      {% endfor %}
+    </div>
+
+    <div class="portfolio-grid" role="list" aria-label="{{ section.settings.title }}">
+      {% for block in section.blocks %}
+        {% assign categories = block.settings.category | split: ',' | join: ' ' %}
+        <article class="project-card portfolio-grid--item" data-categories="{{ categories }}" role="listitem">
+          <div class="project-card__image">
+            {% if block.settings.image != blank %}
+              <img src="{{ block.settings.image | image_url: width: 600 }}" alt="{{ block.settings.image_alt | escape }}" loading="lazy">
+            {% else %}
+              <div style="width:100%;height:100%;background:var(--color-border);display:flex;align-items:center;justify-content:center;color:var(--color-text);opacity:0.4;">No Image</div>
+            {% endif %}
+            <span class="project-card__category">{{ block.settings.category_label }}</span>
+          </div>
+          <div class="project-card__content">
+            <h3 class="project-card__title">{{ block.settings.title }}</h3>
+            {% if block.settings.description != blank %}
+              <p class="project-card__description">{{ block.settings.description }}</p>
+            {% endif %}
+            <div class="project-card__meta">
+              {% for tag in block.settings.tags %}
+                <span class="project-card__tag">{{ tag }}</span>
+              {% endfor %}
+            </div>
+            {% if block.settings.button_text != blank and block.settings.button_link != blank %}
+              <a href="{{ block.settings.button_link }}" class="btn btn--outline" style="margin-top: var(--space-md); width: 100%;">{{ block.settings.button_text }}</a>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.portfolio_grid.name",
+  "tag": "section",
+  "class": "portfolio-grid-section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "t:sections.portfolio_grid.title_label", "default": "Selected Works" },
+    { "type": "textarea", "id": "subtitle", "label": "t:sections.portfolio_grid.subtitle_label", "default": "A curated collection of our custom sewing, upcycling, and cinema costume projects." },
+    { "type": "header", "content": "t:sections.portfolio_grid.filters_header" },
+    { "type": "checkbox", "id": "filter_sewing", "label": "t:sections.portfolio_grid.filter_sewing_label", "default": true },
+    { "type": "checkbox", "id": "filter_catering", "label": "t:sections.portfolio_grid.filter_catering_label", "default": true },
+    { "type": "checkbox", "id": "filter_cinema", "label": "t:sections.portfolio_grid.filter_cinema_label", "default": true },
+    { "type": "checkbox", "id": "filter_wholesale", "label": "t:sections.portfolio_grid.filter_wholesale_label", "default": true },
+    { "type": "checkbox", "id": "filter_custom", "label": "t:sections.portfolio_grid.filter_custom_label", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "project",
+      "name": "t:sections.portfolio_grid.block_project_name",
+      "settings": [
+        { "type": "text", "id": "title", "label": "t:sections.portfolio_grid.block_title_label", "default": "Project Title" },
+        { "type": "image_picker", "id": "image", "label": "t:sections.portfolio_grid.block_image_label" },
+        { "type": "text", "id": "image_alt", "label": "t:sections.portfolio_grid.block_image_alt_label" },
+        { "type": "select", "id": "category", "label": "t:sections.portfolio_grid.block_category_label", "options": [
+          { "value": "sewing", "label": "t:sections.portfolio_grid.cat_sewing" },
+          { "value": "catering", "label": "t:sections.portfolio_grid.cat_catering" },
+          { "value": "cinema", "label": "t:sections.portfolio_grid.cat_cinema" },
+          { "value": "wholesale", "label": "t:sections.portfolio_grid.cat_wholesale" },
+          { "value": "custom", "label": "t:sections.portfolio_grid.cat_custom" }
+        ], "default": "sewing" },
+        { "type": "text", "id": "category_label", "label": "t:sections.portfolio_grid.block_category_label_label", "default": "Sewing" },
+        { "type": "textarea", "id": "description", "label": "t:sections.portfolio_grid.block_description_label" },
+        { "type": "text", "id": "tags", "label": "t:sections.portfolio_grid.block_tags_label", "info": "t:sections.portfolio_grid.block_tags_info" },
+        { "type": "text", "id": "button_text", "label": "t:sections.portfolio_grid.block_button_text_label" },
+        { "type": "url", "id": "button_link", "label": "t:sections.portfolio_grid.block_button_link_label" }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "t:sections.portfolio_grid.preset_name",
+    "category": "t:sections.portfolio_grid.preset_category",
+    "blocks": [{ "type": "project" }, { "type": "project" }, { "type": "project" }]
+  }]
+}
+{% endschema %}

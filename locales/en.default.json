@@ -1,0 +1,339 @@
+{
+  "settings_schema": {
+    "colors": {
+      "name": "Colors",
+      "header": "Color Palette",
+      "background_label": "Background",
+      "text_label": "Text Color",
+      "primary_label": "Primary Color",
+      "primary_hover_label": "Primary Hover",
+      "secondary_label": "Secondary Color",
+      "accent_label": "Accent Color",
+      "border_label": "Border Color",
+      "card_bg_label": "Card Background"
+    },
+    "typography": {
+      "name": "Typography",
+      "header": "Font Settings",
+      "heading_label": "Heading Font",
+      "body_label": "Body Font"
+    },
+    "layout": {
+      "name": "Layout",
+      "header": "Layout Settings",
+      "container_width_label": "Container Max Width",
+      "section_spacing_label": "Section Spacing"
+    },
+    "wholesale": {
+      "name": "Wholesale",
+      "header": "Wholesale Settings",
+      "enabled_label": "Enable Wholesale Features",
+      "email_label": "Wholesale Email",
+      "min_order_label": "Minimum Order Quantity",
+      "intro_label": "Wholesale Introduction Text"
+    },
+    "brand": {
+      "name": "Brand",
+      "header": "Brand Identity",
+      "name_label": "Brand Name",
+      "tagline_label": "Brand Tagline",
+      "logo_label": "Brand Logo",
+      "favicon_label": "Favicon"
+    }
+  },
+  "templates": {
+    "page": {
+      "name": "Default Page"
+    },
+    "page": {
+      "portfolio": {
+        "name": "Portfolio Page"
+      },
+      "wholesale": {
+        "name": "Wholesale Page"
+      },
+      "about": {
+        "name": "About Page"
+      },
+      "contact": {
+        "name": "Contact Page"
+      },
+      "project": {
+        "name": "Project Detail Page"
+      }
+    }
+  },
+  "sections": {
+    "header": {
+      "name": "Header",
+      "preset_name": "Header",
+      "preset_category": "Header"
+    },
+    "footer": {
+      "name": "Footer",
+      "preset_name": "Footer",
+      "preset_category": "Footer"
+    },
+    "hero": {
+      "name": "Hero",
+      "preset_name": "Hero",
+      "preset_category": "Hero",
+      "title_label": "Title",
+      "subtitle_label": "Subtitle",
+      "badge_label": "Badge Text",
+      "primary_btn_text_label": "Primary Button Text",
+      "primary_btn_link_label": "Primary Button Link",
+      "secondary_btn_text_label": "Secondary Button Text",
+      "secondary_btn_link_label": "Secondary Button Link",
+      "show_stats_label": "Show Statistics",
+      "stats_header": "Statistics",
+      "stat_1_number_label": "Stat 1 Number",
+      "stat_1_label_label": "Stat 1 Label",
+      "stat_2_number_label": "Stat 2 Number",
+      "stat_2_label_label": "Stat 2 Label",
+      "stat_3_number_label": "Stat 3 Number",
+      "stat_3_label_label": "Stat 3 Label",
+      "stat_4_number_label": "Stat 4 Number",
+      "stat_4_label_label": "Stat 4 Label",
+      "bg_image_label": "Background Image"
+    },
+    "portfolio_grid": {
+      "name": "Portfolio Grid",
+      "preset_name": "Portfolio Grid",
+      "preset_category": "Portfolio",
+      "title_label": "Section Title",
+      "subtitle_label": "Section Subtitle",
+      "filters_header": "Filter Categories",
+      "filter_all_label": "All",
+      "filter_sewing_label": "Sewing",
+      "filter_cinema_label": "Cinema",
+      "filter_wholesale_label": "Wholesale",
+      "filter_custom_label": "Custom",
+      "filter_catering_label": "Catering",
+      "block_category_label": "Category",
+      "block_category_label_label": "Category Label",
+      "block_project_name": "Project Name",
+      "block_title_label": "Title",
+      "block_description_label": "Description",
+      "block_image_label": "Image",
+      "block_image_alt_label": "Image Alt Text",
+      "block_tags_label": "Tags (comma-separated)",
+      "block_tags_info": "e.g., leather, upcycled, custom",
+      "block_button_text_label": "Button Text",
+      "block_button_link_label": "Button Link"
+    },
+    "services": {
+      "name": "Services",
+      "preset_name": "Services",
+      "preset_category": "Services",
+      "title_label": "Section Title",
+      "subtitle_label": "Section Subtitle",
+      "services_header": "Services Configuration",
+      "services_label": "Services List",
+      "block_category_title_label": "Category Title",
+      "block_category_name": "Category Name",
+      "block_preset_sewing": "Sewing & Leather Goods",
+      "block_preset_catering": "Artisanal Catering",
+      "block_icon_label": "Icon",
+      "block_icon_info": "e.g., scissors, film, utensils, package, layers, sparkles",
+      "service_name_label": "Service Name",
+      "service_description_label": "Description",
+      "service_price_label": "Starting Price",
+      "service_lead_time_label": "Lead Time",
+      "service_upcycled_label": "Upcycled Materials",
+      "service_customizable_label": "Customizable",
+      "block_cta_text_label": "CTA Button Text",
+      "block_cta_link_label": "CTA Button Link"
+    },
+    "wholesale_partnership": {
+      "name": "Wholesale Partnership",
+      "preset_name": "Wholesale Partnership",
+      "preset_category": "Wholesale",
+      "title_label": "Section Title",
+      "description_label": "Description",
+      "features_label": "Features List",
+      "cta_text_label": "CTA Button Text",
+      "cta_link_label": "CTA Button Link",
+      "image_label": "Image",
+      "image_alt_label": "Image Alt Text"
+    },
+    "project_detail": {
+      "name": "Project Detail",
+      "preset_name": "Project Detail",
+      "preset_category": "Portfolio",
+      "title_label": "Project Title",
+      "category_label_label": "Category Label",
+      "cat_sewing": "Sewing & Leather Goods",
+      "cat_cinema": "Cinema Costumes",
+      "cat_wholesale": "Wholesale",
+      "cat_custom": "Custom Projects",
+      "cat_catering": "Catering",
+      "main_image_label": "Main Image",
+      "main_image_alt_label": "Main Image Alt Text",
+      "client_label": "Client",
+      "description_label": "Description",
+      "gallery_images_label": "Gallery Images",
+      "gallery_images_info": "Additional project images",
+      "materials_label": "Materials",
+      "techniques_label": "Techniques",
+      "dimensions_label": "Dimensions",
+      "lead_time_label": "Lead Time",
+      "upcycled_label": "Upcycled",
+      "cinema_credits_label": "Cinema Credits",
+      "tags_label": "Tags",
+      "tags_info": "Comma-separated tags",
+      "inquiry_text_label": "Inquiry Button Text",
+      "inquiry_link_label": "Inquiry Button Link",
+      "wholesale_inquiry_text_label": "Wholesale Inquiry Button Text",
+      "wholesale_inquiry_link_label": "Wholesale Inquiry Button Link"
+    },
+    "about": {
+      "name": "About",
+      "preset_name": "About",
+      "preset_category": "About",
+      "title_label": "Section Title",
+      "story_label": "Story Content",
+      "values_label": "Values",
+      "values_title": "Our Values",
+      "signature_label": "Signature Text",
+      "signature_name_label": "Signature Name",
+      "show_team_label": "Show Team Members",
+      "team_header": "Team Members",
+      "team_members_label": "Team Members List",
+      "team_title": "Meet Our Team",
+      "member_name_label": "Name",
+      "member_role_label": "Role",
+      "member_image_label": "Image",
+      "member_bio_label": "Bio"
+    },
+    "contact": {
+      "name": "Contact",
+      "preset_name": "Contact Form",
+      "preset_category": "Contact",
+      "title_label": "Section Title",
+      "subtitle_label": "Section Subtitle",
+      "address_label": "Address",
+      "phone_label": "Phone",
+      "email_label": "Email",
+      "hours_label": "Business Hours",
+      "show_inquiry_type_label": "Show Inquiry Type Dropdown",
+      "inquiry_type_field_label": "Pre-fill Inquiry Type",
+      "inquiry_type_value_label": "Default Inquiry Type",
+      "show_wholesale_fields_label": "Show Wholesale-Specific Fields",
+      "submit_text_label": "Submit Button Text",
+      "social_links_label": "Show Social Links"
+    },
+    "testimonials": {
+      "name": "Testimonials",
+      "preset_name": "Testimonials",
+      "preset_category": "Testimonials",
+      "title_label": "Section Title",
+      "subtitle_label": "Section Subtitle",
+      "testimonials_header": "Testimonials Configuration",
+      "testimonials_label": "Testimonials List",
+      "name_label": "Name",
+      "role_label": "Role / Company",
+      "company_label": "Company",
+      "quote_label": "Quote",
+      "rating_label": "Rating (1-5)",
+      "avatar_label": "Avatar Image"
+    }
+  },
+  "header": {
+    "navigation_label": "Main Navigation",
+    "search_label": "Search",
+    "cart_label": "Shopping Cart",
+    "menu_label": "Menu",
+    "close_label": "Close Menu",
+    "mobile_menu_label": "Mobile Menu",
+    "wholesale_portal": "Wholesale Portal"
+  },
+  "footer": {
+    "shop": "Shop",
+    "company": "Company",
+    "wholesale": "Wholesale",
+    "become_partner": "Become a Partner",
+    "pricing": "Pricing & Terms",
+    "process": "Our Process",
+    "contact_sales": "Contact Sales",
+    "coming_soon": "Coming Soon",
+    "rights_reserved": "All rights reserved.",
+    "legal": "Legal Links"
+  },
+  "portfolio": {
+    "filter_label": "Filter Projects",
+    "filter_all": "All",
+    "filter_sewing": "Sewing",
+    "filter_cinema": "Cinema",
+    "filter_wholesale": "Wholesale",
+    "filter_custom": "Custom",
+    "filter_catering": "Catering"
+  },
+  "project": {
+    "gallery_label": "Project Gallery",
+    "view_image": "View Image",
+    "client": "Client",
+    "specifications": "Specifications",
+    "materials": "Materials",
+    "techniques": "Techniques",
+    "dimensions": "Dimensions",
+    "lead_time": "Lead Time",
+    "upcycled": "Upcycled",
+    "yes": "Yes",
+    "cinema_credits": "Cinema Credits"
+  },
+  "contact": {
+    "address": "Address",
+    "phone": "Phone",
+    "email": "Email",
+    "hours": "Hours",
+    "follow_us": "Follow Us",
+    "name": "Name",
+    "company": "Company",
+    "inquiry_type": "Inquiry Type",
+    "select_type": "Select a type",
+    "type_general": "General Inquiry",
+    "type_wholesale": "Wholesale Partnership",
+    "type_custom": "Custom Project",
+    "type_cinema": "Cinema Costume Production",
+    "type_catering": "Catering Request",
+    "type_press": "Press & Media",
+    "message": "Message",
+    "wholesale_details": "Wholesale Details",
+    "min_order": "Minimum Order Quantity",
+    "timeline": "Timeline",
+    "preferred_materials": "Preferred Materials",
+    "disclaimer": "We typically respond within 2 business days. For urgent wholesale inquiries, please call us directly."
+  },
+  "services": {
+    "lead_time": "Lead Time",
+    "upcycled": "Upcycled Materials",
+    "customizable": "Customizable"
+  },
+  "about": {
+    "values_title": "Our Values",
+    "team_title": "Meet Our Team"
+  },
+  "testimonials": {
+    "slider_controls": "Testimonial Slider Controls",
+    "previous": "Previous Testimonial",
+    "slide_indicators": "Slide Indicators",
+    "next": "Next Testimonial"
+  },
+  "cart": {
+    "item_count": "Cart has {{ count }} items",
+    "drawer_label": "Shopping Cart"
+  },
+  "search": {
+    "modal_label": "Search"
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to main content"
+  },
+  "wholesale": {
+    "schema_description": "We provide wholesale manufacturing partnerships for boutiques, costume departments, and interior designers. Services include custom sewing, leather goods, cinema costume production, and artisanal catering with flexible terms and worldwide shipping.",
+    "service_sewing": "Custom sewing and leather goods manufacturing with low minimum orders and flexible lead times.",
+    "service_cinema": "Professional costume production for film, television, and theater with rapid prototyping and historical accuracy.",
+    "service_catering": "Artisanal catering for corporate events, film sets, and private gatherings with locally-sourced ingredients."
+  }
+}
